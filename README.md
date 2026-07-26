@@ -1,3 +1,3 @@
-# analisis-datos-ecommerce
+# Análisis de datos de E-Commerce
 
-dataset a utlizar: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce?resource=download
+En esta ocasión, nos dedicaremos a realizar un trabajo completo de análisis de datos sobre este [dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce?resource=download)
