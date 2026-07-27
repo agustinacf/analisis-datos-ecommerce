@@ -1,12 +1,12 @@
 # Análisis de datos de E-Commerce
 
+![python](https://img.shields.io/badge/python-3670A0?style=flat&logo=python&logoColor=ffdd54)
+![pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=flat&logo=pandas&logoColor=white)
+![jupyter-notebook](https://img.shields.io/badge/jupyter-%23FA0F00.svg?style=flat&logo=jupyter&logoColor=white)
+
 En esta ocasión, nos dedicaremos a realizar un trabajo completo de análisis de datos sobre este [dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce?resource=download).
 
 <img src="img/base-datos-relacional.png" alt="base-de-datos-relacional" width="700">
-
-### Tecnologías utilizadas
-
-<img src="img/Python-logo-notext.svg.webp" alt="python-logo" width="70"> <img src="img/pandas.png" alt="pandas-logo" width="80"> <img src="img/Jupyter_logo.svg.webp" alt="jupyter-logo" width="69">
 
 ### Limpieza de datos con Python y Pandas
 
