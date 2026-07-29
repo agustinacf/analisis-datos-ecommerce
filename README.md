@@ -12,6 +12,6 @@ En esta ocasión, nos dedicaremos a realizar un trabajo completo de análisis de
 
 Antes de saber qué debemos modificar de nuestro dataset original, necesitamos hacer una exploración exhaustiva de la base de datos para conocer más a fondo lo que debemos corregir. 
 
-Para lograr esto, exploramos la base de datos en Jupyter Notebook, creando una distinta para explorar:
-* Cada tabla de manera individual.
-* La relación entre las tablas, para corroborar que haya integridad referencial.
+Para lograr esto, exploramos la base de datos en Jupyter Notebook, creando dos notebooks:
+* [Este](notebook/exploracion-individual-tablas.ipynb) para explorar cada tabla de manera individual.
+* [Este](notebook/exploracion-relacion-tablas.ipynb) para explorar las relaciones entre las tablas.
