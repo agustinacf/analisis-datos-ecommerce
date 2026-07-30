@@ -4,7 +4,7 @@
 ![pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=flat&logo=pandas&logoColor=white)
 ![jupyter-notebook](https://img.shields.io/badge/jupyter-%23FA0F00.svg?style=flat&logo=jupyter&logoColor=white)
 
-En esta ocasión, nos dedicaremos a realizar un trabajo completo de análisis de datos sobre este [dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce?resource=download).
+En esta ocasión, nos dedicaremos a realizar un trabajo completo de análisis de datos sobre [este dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce?resource=download).
 
 <img src="img/base-datos-relacional.png" alt="base-de-datos-relacional" width="700">
 
