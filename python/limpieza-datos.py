@@ -1,7 +1,11 @@
 import pandas as pd
 
-# lectura de archivos
+import os
+from dotenv import load_dotenv
+from sqlalchemy import create_engine
 
+###
+# LECTURA DE ARCHIVOS
 ruta = "dataset/dataset-sin-limpiar/"
 
 customers = pd.read_csv(ruta + "olist_customers_dataset.csv")
@@ -232,3 +236,44 @@ orders.to_csv(ruta + "olist_orders_dataset.csv", index=False)
 products.to_csv(ruta + "olist_products_dataset.csv", index=False)
 sellers.to_csv(ruta + "olist_sellers_dataset.csv", index=False)
 category_name_translation.to_csv(ruta + "product_category_name_translation.csv", index=False)
+
+
+print("Todas las tablas fueron limpiadas y actualizadas")
+
+
+###
+# PASAJE A POSTGRESQL
+load_dotenv()
+
+usuario = os.getenv("DB_USER")
+password = os.getenv("DB_PASSWORD")
+host = os.getenv("DB_HOST")
+puerto = os.getenv("DB_PORT")
+base_de_datos = os.getenv("DB_NAME")
+
+engine = create_engine(f"postgresql://{usuario}:{password}@{host}:{puerto}/{base_de_datos}")
+
+tablas = {
+    "customers": customers,
+    "geolocation": geolocation,
+    "order_items": order_items,
+    "order_payments": order_payments,
+    "order_reviews": order_reviews,
+    "orders": orders,
+    "products": products,
+    "sellers": sellers,
+    "category_name_translation": category_name_translation
+}
+
+for nombre_tabla, df in tablas.items():
+    print(f"Subiendo {nombre_tabla}...")
+    df.to_sql(
+        nombre_tabla,
+        engine,
+        if_exists="replace",
+        index=False,
+        chunksize=10000
+    )
+
+
+print("Pasado con exito a PostgreSQL")
