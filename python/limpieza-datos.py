@@ -42,7 +42,7 @@ geo_columnas_a_transformar = [
     "geolocation_state"
 ]
 
-geolocation[geo_columnas_a_transformar] = geolocation[geolocation].astype("string")
+geolocation[geo_columnas_a_transformar] = geolocation[geo_columnas_a_transformar].astype("string")
 
 
 ###
@@ -51,10 +51,25 @@ geolocation[geo_columnas_a_transformar] = geolocation[geolocation].astype("strin
 # pasaje de columnas a string
 oi_columnas_a_transformar = [
     "order_id",
-    "payment_type"
+    "product_id",
+    "seller_id"
 ]
 
 order_items[oi_columnas_a_transformar] = order_items[oi_columnas_a_transformar].astype("string")
+
+# pasaje de columnas a datetime
+
+order_items["shipping_limit_date"] = order_items["shipping_limit_date"].apply(pd.to_datetime)
+
+
+###
+# LIMPIEZA DE TABLA ORDER_PAYMENTS
+op_columnas_a_transformar = [
+    "order_id",
+    "payment_type"
+]
+
+order_payments[op_columnas_a_transformar] = order_payments[op_columnas_a_transformar].astype("string")
 
 
 ###
@@ -204,5 +219,16 @@ products = products.drop(indice_registro_a_borrar)
 products = products.dropna(subset = ["product_name_length"])
 
 
-### 
-# LIMPIEZA DE LA TABLA SELLERS
+###
+# EXPORTACION DEL DATASET LIMPIO
+ruta = "dataset/dataset-limpio/"
+
+customers.to_csv(ruta + "olist_customers_dataset.csv", index=False)
+geolocation.to_csv(ruta + "olist_geolocation_dataset.csv", index=False)
+order_items.to_csv(ruta + "olist_order_items_dataset.csv", index=False)
+order_payments.to_csv(ruta + "olist_order_payments_dataset.csv", index=False)
+order_reviews.to_csv(ruta + "olist_order_reviews_dataset.csv", index=False)
+orders.to_csv(ruta + "olist_orders_dataset.csv", index=False)
+products.to_csv(ruta + "olist_products_dataset.csv", index=False)
+sellers.to_csv(ruta + "olist_sellers_dataset.csv", index=False)
+category_name_translation.to_csv(ruta + "product_category_name_translation.csv", index=False)
